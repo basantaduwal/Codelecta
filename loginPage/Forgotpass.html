@@ -40,21 +40,59 @@
         <div class="forgotpass-box">
             <h1>Forgot Password</h1>
             <p class="forgotpass-p">Enter your email address below and we'll send you a link to reset your password.</p>
-            <form >
+            <form id="forgot-form">
                 <label>Email *</label>
-                <input type="email" placeholder="name@example.com" required>
-                <button type="reset-pass">Reset Password</button>
+                <input type="email" id="forgot-email" placeholder="name@example.com" required>
+                <div id="forgot-status" style="display: none; margin-bottom: 0.8rem; padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; text-align: center;"></div>
+                <button type="submit">Reset Password</button>
                 <div class="divider1">
                     <span class="divider-line"></span>
                     <span class="divider-text">OR</span>
                     <span class="divider-line"></span>
                 </div>
-                <button type="button" class="social-btn google-btn">Email me a login link</button>
+                <button type="button" id="login-link-btn" class="social-btn google-btn">Email me a login link</button>
                 <p class="register-link">Back to <a href="loginpage.html">Log in</a></p>
-                </form>
             </form>
         </div>
     </div>
-            <script src="../menu.js"></script>
+    <script src="../menu.js"></script>
+    <script>
+      (function () {
+        const emailInput = document.getElementById('forgot-email');
+        const status = document.getElementById('forgot-status');
+
+        function showStatus(msg, isError) {
+          status.textContent = msg;
+          status.style.display = 'block';
+          status.style.background = isError ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)';
+          status.style.border = isError ? '1px solid #ef4444' : '1px solid #10b981';
+          status.style.color = isError ? '#f87171' : '#34d399';
+        }
+
+        function handleSend(kind) {
+          const email = emailInput.value.trim();
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showStatus('Please enter a valid email address first.', true);
+            emailInput.focus();
+            return;
+          }
+          showStatus(
+            kind === 'reset'
+              ? 'Password reset instructions have been sent to ' + email + '.'
+              : 'A one-time login link has been sent to ' + email + '.',
+            false
+          );
+        }
+
+        document.getElementById('forgot-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          handleSend('reset');
+        });
+
+        document.getElementById('login-link-btn').addEventListener('click', function () {
+          handleSend('login');
+        });
+      })();
+    </script>
 </body>
 </html>

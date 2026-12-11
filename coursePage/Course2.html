@@ -234,16 +234,20 @@ sys.stderr = sys.stdout
           // Fetch everything that was printed
           const printed = await pyodide.runPythonAsync(`sys.stdout.getvalue()`);
 
-          // Restore std streams
-          await pyodide.runPythonAsync(`
-sys.stdout = _sys_stdout
-sys.stderr = _sys_stderr
-del _sys_stdout, _sys_stderr
-        `);
-
           output.textContent = printed || "✓ Code executed (no output).";
         } catch (err) {
           output.textContent = "Error:\n" + err;
+        } finally {
+          try {
+            await pyodide.runPythonAsync(`
+if '_sys_stdout' in globals():
+    sys.stdout = _sys_stdout
+    del _sys_stdout
+if '_sys_stderr' in globals():
+    sys.stderr = _sys_stderr
+    del _sys_stderr
+            `);
+          } catch (_) {}
         }
       }
 

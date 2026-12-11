@@ -59,7 +59,7 @@
             <!-- First Name Field - Required -->
             <div class="form-group">
               <label for="firstName"
-                >First Name:<span class="required"></span></label
+                >First Name:<span class="required">*</span></label
               >
               <input
                 type="text"
@@ -74,7 +74,7 @@
             <!-- Last Name Field - Required -->
             <div class="form-group">
               <label for="lastName"
-                >Last Name:<span class="required"></span></label
+                >Last Name:<span class="required">*</span></label
               >
               <input
                 type="text"
@@ -90,7 +90,7 @@
           <!-- Email Address Field - Required -->
           <div class="form-group">
             <label for="email"
-              >Email Address:<span class="required"></span></label
+              >Email Address:<span class="required">*</span></label
             >
             <input
               type="email"
@@ -116,7 +116,7 @@
 
           <!-- Feedback/Query Field - Required -->
           <div class="form-group">
-            <label for="feedback">Message:<span class="required"></span></label>
+            <label for="feedback">Message:<span class="required">*</span></label>
             <textarea
               id="feedback"
               name="feedback"
@@ -260,47 +260,67 @@
       </div>
     </div>
   </footer>
-    <script src="../menu.js">
-      // Simple Feedback Form JavaScript
+    <script src="../menu.js"></script>
+    <script>
       document.addEventListener("DOMContentLoaded", function () {
         const form = document.getElementById("feedbackForm");
         const textarea = document.getElementById("feedback");
         const charCount = document.getElementById("charCount");
+        const successMsg = document.getElementById("success-message");
 
-        // Character counter for textarea
+        const fields = ["firstName", "lastName", "email", "contact", "feedback"];
+        function clearErrors() {
+          fields.forEach((id) => {
+            const err = document.getElementById(id + "-error");
+            if (err) err.textContent = "";
+          });
+        }
+
         textarea.addEventListener("input", function () {
           const currentLength = this.value.length;
           charCount.textContent = currentLength;
-
-          // Change color when approaching limit
-          if (currentLength > 250) {
-            charCount.style.color = "#e53e3e";
-          } else {
-            charCount.style.color = "#718096";
-          }
+          charCount.style.color = currentLength > 250 ? "#e53e3e" : "#718096";
         });
 
-        // Form submission
         form.addEventListener("submit", function (e) {
           e.preventDefault();
+          clearErrors();
+          successMsg.style.display = "none";
 
-          const formData = new FormData(this);
-          const data = {
-            firstName: formData.get("firstName"),
-            lastName: formData.get("lastName"),
-            email: formData.get("email"),
-            feedback: formData.get("feedback"),
-          };
+          const firstName = document.getElementById("firstName").value.trim();
+          const lastName = document.getElementById("lastName").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const contact = document.getElementById("contact").value.trim();
+          const feedback = textarea.value.trim();
 
-          // Check if required fields are filled
-          if (data.firstName && data.lastName && data.email && data.feedback) {
-            alert("Thank you for your feedback! We will get back to you soon.");
-
-            // Reset form
-            this.reset();
-            charCount.textContent = "0";
-            charCount.style.color = "#718096";
+          let valid = true;
+          if (!firstName) {
+            document.getElementById("firstName-error").textContent = "First name is required.";
+            valid = false;
           }
+          if (!lastName) {
+            document.getElementById("lastName-error").textContent = "Last name is required.";
+            valid = false;
+          }
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            document.getElementById("email-error").textContent = "Please enter a valid email address.";
+            valid = false;
+          }
+          if (contact && !/^[+\d\s()-]{7,20}$/.test(contact)) {
+            document.getElementById("contact-error").textContent = "Please enter a valid phone number.";
+            valid = false;
+          }
+          if (!feedback) {
+            document.getElementById("feedback-error").textContent = "Please enter your message.";
+            valid = false;
+          }
+
+          if (!valid) return;
+
+          successMsg.style.display = "block";
+          this.reset();
+          charCount.textContent = "0";
+          charCount.style.color = "#718096";
         });
       });
     </script>

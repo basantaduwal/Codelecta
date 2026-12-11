@@ -5,10 +5,10 @@
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-sans, "Plus Jakarta Sans", "Segoe UI", sans-serif);
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f0f, #1a1a1a 90%);
-  color: #fff;
+  background: #0b0d14;
+  color: #e2e8f0;
 }
 
 /* Form container */
@@ -16,85 +16,89 @@ section {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 60px 20px;
+  padding: 64px 20px;
 }
 
 #container {
-  max-width: 500px;
+  max-width: 520px;
   width: 100%;
-  background: #1f1f1f;
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-  animation: fadeIn 0.6s ease-in-out;
+  background: #131622;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 36px;
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.5s ease-out;
 }
 
 #container h1 {
-  font-size: 28px;
+  font-size: 1.85rem;
+  font-weight: 800;
   text-align: center;
-  background: linear-gradient(90deg, #ff0080, #ff6a00, #faff00);
+  background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 55%, #c084fc 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 10px;
-  text-shadow: 0 2px 5px rgba(255, 143, 103, 0.5);
 }
 
 #container p {
   text-align: center;
-  margin-bottom: 25px;
-  color: #ccc;
-  font-size: 15px;
+  margin-bottom: 26px;
+  color: #94a3b8;
+  font-size: 0.96rem;
 }
 
 /* Form elements */
 form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 label {
-  font-weight: 600;
-  font-size: 14px;
-  color: #e0e0e0;
-  margin-bottom: 5px;
+  display: block;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-bottom: 6px;
 }
 
 .form-input {
   width: 100%;
-  padding: 12px 15px;
-  border: 1px solid #333;
-  border-radius: 8px;
-  background: #2a2a2a;
-  color: #fff;
-  font-size: 15px;
-  transition: border 0.3s, box-shadow 0.3s;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: #0e111b;
+  color: #f8fafc;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .form-input:focus {
-  border: 1px solid #8b5cf6;
-  box-shadow: 0 0 8px rgba(139, 92, 246, 0.6);
+  border-color: #8b5cf6;
+  background: #101420;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
   outline: none;
 }
 
 /* Button */
 .form-button {
   width: 100%;
-  padding: 14px;
+  padding: 13px;
   border: none;
-  border-radius: 8px;
-  font-size: 16px;
+  border-radius: 10px;
+  font-size: 1rem;
   font-weight: 600;
-  background: linear-gradient(90deg, #8b5cf6, #9333ea);
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
   color: white;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .form-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(139, 92, 246, 0.5);
+  background: linear-gradient(135deg, #6d28d9, #7e22ce);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
 }
 
 .form-button:active {
@@ -105,7 +109,7 @@ label {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;

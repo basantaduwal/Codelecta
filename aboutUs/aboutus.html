@@ -285,19 +285,25 @@
         });
       };
 
-      window.addEventListener("scroll", () => {
-        handleScrollAnimation();
-      });
+      window.addEventListener("DOMContentLoaded", handleScrollAnimation);
+      window.addEventListener("load", handleScrollAnimation);
+      window.addEventListener("hashchange", handleScrollAnimation);
+      window.addEventListener("scroll", handleScrollAnimation);
 
       // Navbar background change on scroll
       window.addEventListener("scroll", function () {
         const nav = document.querySelector("nav");
+        if (document.documentElement.getAttribute("data-theme") === "light") {
+          nav.style.background = "";
+          nav.style.backdropFilter = "";
+          return;
+        }
         if (window.scrollY > 50) {
-          nav.style.background = "rgba(26, 0, 43, 0.9)"; // purple-black theme
-          nav.style.backdropFilter = "blur(10px)";
+          nav.style.background = "rgba(11, 13, 20, 0.94)";
+          nav.style.backdropFilter = "blur(14px)";
         } else {
-          nav.style.background = "rgba(20, 0, 30, 1)";
-          nav.style.backdropFilter = "blur(0)";
+          nav.style.background = "rgba(11, 13, 20, 0.88)";
+          nav.style.backdropFilter = "blur(12px)";
         }
       });
     </script>

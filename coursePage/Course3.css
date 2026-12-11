@@ -6,48 +6,58 @@
 }
 
 body {
-    font-family: "Segoe UI", sans-serif;
-    background: radial-gradient(circle at top, #0a0a0a, #1a1a1a);
-    color: #e5e5e5;
+    font-family: var(--font-sans, "Plus Jakarta Sans", "Segoe UI", sans-serif);
+    background: radial-gradient(circle at top, rgba(124, 58, 237, 0.12), transparent 55%), #0b0d14;
+    color: #e2e8f0;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
-    padding: 30px;
 }
 
 /* Main container */
 .container {
-    max-width: 1200px;
+    max-width: 1120px;
     width: 100%;
-    padding: 20px;
+    padding: 36px 24px 56px;
 }
 
 /* Title */
 .title {
-    font-size: 36px;
-    font-weight: 700;
-    color: #c084fc;
-    border-bottom: 2px solid rgba(192, 132, 252, 0.4);
-    padding-bottom: 12px;
-    margin-bottom: 35px;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 800;
+    color: #f8fafc;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+    padding-bottom: 14px;
+    margin-bottom: 32px;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    text-shadow: 0 0 10px rgba(192, 132, 252, 0.6);
+    letter-spacing: 0.04em;
 }
 
 /* Content blocks */
 .content {
-    font-size: 20px;
-    text-align: justify;
-    color: #ccc;
-    margin-bottom: 25px;
-    line-height: 1.6;
+    font-size: 1.08rem;
+    text-align: left;
+    color: #cbd5e1;
+    margin-bottom: 24px;
+    line-height: 1.75;
+}
+
+.content h3 {
+    color: #f8fafc;
+    font-size: 1.35rem;
+    margin-bottom: 10px;
 }
 
 .content ul {
-    margin-bottom: 30px;
+    margin-top: 10px;
+    margin-bottom: 28px;
+    padding-left: 24px;
+}
+
+.content li {
+    margin-bottom: 8px;
 }
 
 /* ===============================
@@ -56,66 +66,71 @@ body {
 
 /* Compiler wrapper */
 .compiler {
-    background: rgba(17,17,17,0.95);
-    border: 1px solid rgba(192, 132, 252, 0.25);
-    border-radius: 14px;
-    padding: 20px;
-    margin: 30px auto;
+    background: #131622;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 36px auto;
     width: 100%;
     max-width: 900px;
-    box-shadow: 0 12px 25px rgba(192, 132, 252, 0.25), inset 0 0 20px rgba(192, 132, 252, 0.1);
-    backdrop-filter: blur(5px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .compiler:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 35px rgba(192, 132, 252, 0.4), inset 0 0 25px rgba(192, 132, 252, 0.15);
+    transform: translateY(-3px);
+    border-color: rgba(168, 85, 247, 0.45);
+    box-shadow: 0 20px 42px rgba(124, 58, 237, 0.2);
 }
 
 /* Compiler header */
 .compiler-header {
     display: flex;
     align-items: center;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
 }
 
 .compiler-header h2 {
     margin: 0;
-    font-size: 22px;
-    color: #c084fc;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #e9d5ff;
 }
 
 /* Status label */
 .status {
     margin-left: auto;
-    font-size: 14px;
-    padding: 4px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 12px;
     border-radius: 20px;
-    border: 1px solid rgba(192, 132, 252, 0.25);
-    background-color: #1a1a1a;
+    border: 1px solid rgba(168, 85, 247, 0.28);
+    background-color: #171b2a;
     color: #c084fc;
 }
 
 /* React code textarea */
 #react-code {
-    width: 95%;
+    width: 100%;
     min-height: 280px;
     resize: vertical;
-    padding: 12px 14px;
-    font-family: Consolas, Monaco, "Courier New", monospace;
-    font-size: 15px;
-    border: 1px solid rgba(192, 132, 252, 0.25);
-    border-radius: 8px;
-    background-color: #0f0f0f;
-    color: #e5e5e5;
-    margin-bottom: 12px;
-    transition: background 0.3s ease, box-shadow 0.3s ease;
+    padding: 14px 16px;
+    font-family: var(--font-mono, "JetBrains Mono", Consolas, monospace);
+    font-size: 0.94rem;
+    line-height: 1.6;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background-color: #0e111b;
+    color: #e2e8f0;
+    margin-bottom: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 #react-code:focus {
-    background-color: #111;
-    box-shadow: inset 0 0 15px rgba(192, 132, 252, 0.3);
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    outline: none;
 }
 
 /* ===============================
@@ -123,121 +138,132 @@ body {
    =============================== */
 .controls {
     display: flex;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
 }
 
 /* Run button */
 #run-btn {
-    background: linear-gradient(135deg, #9333ea, #c084fc);
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
     color: white;
     border: none;
-    padding: 10px 16px;
-    border-radius: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: 600;
-    transition: all 0.25s ease;
-    box-shadow: 0 0 12px rgba(192, 132, 252, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
 }
 
 #run-btn:hover:not(:disabled) {
-    transform: scale(1.05);
-    box-shadow: 0 0 18px rgba(192, 132, 252, 0.6);
+    background: linear-gradient(135deg, #6d28d9, #7e22ce);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(124, 58, 237, 0.42);
 }
 
 #run-btn:disabled {
-    background: rgba(192, 132, 252, 0.3);
+    background: #374151;
+    box-shadow: none;
     cursor: not-allowed;
 }
 
 /* Clear button */
 #clear-btn {
-    background: #1a1a1a;
-    color: #c084fc;
-    border: 1px solid rgba(192, 132, 252, 0.25);
-    padding: 10px 16px;
-    border-radius: 8px;
+    background: #1c2030;
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 18px;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: 600;
-    transition: all 0.25s ease;
-    box-shadow: 0 0 8px rgba(192, 132, 252, 0.2);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 #clear-btn:hover {
-    box-shadow: 0 0 14px rgba(192, 132, 252, 0.4);
+    background: #252a3f;
+    border-color: rgba(168, 85, 247, 0.35);
+    transform: translateY(-1px);
 }
 
 /* ===============================
    Console Output
    =============================== */
 .console {
-    border: 1px solid rgba(192, 132, 252, 0.25);
-    border-radius: 8px;
-    background-color: #111;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background-color: #0e111b;
     overflow: hidden;
-    box-shadow: inset 0 0 15px rgba(192, 132, 252, 0.1);
 }
 
 /* Console header */
 .console-header {
-    padding: 8px 12px;
-    background: #1a1a1a;
-    font-weight: bold;
-    font-size: 14px;
-    border-bottom: 1px solid rgba(192, 132, 252, 0.25);
+    padding: 9px 14px;
+    background: #171b2a;
+    font-weight: 700;
+    font-size: 0.78rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     color: #c084fc;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 /* Output display */
 #react-output {
     margin: 0;
-    padding: 12px;
+    padding: 14px 16px;
     min-height: 120px;
-    font-family: Consolas, Monaco, "Courier New", monospace;
-    font-size: 15px;
-    color: #e5e5e5;
+    font-family: var(--font-mono, "JetBrains Mono", Consolas, monospace);
+    font-size: 0.94rem;
+    color: #e2e8f0;
     overflow: auto;
 }
 
 /* Rendered React components */
 #react-output #output {
-    font-family: "Segoe UI", sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
-    color: #ccc;
+    font-family: var(--font-sans, "Plus Jakarta Sans", "Segoe UI", sans-serif);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+}
+
+#react-output #output > div {
+    background: #171b2a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 #react-output #output h1,
 #react-output #output h2,
 #react-output #output h3 {
     margin-top: 0;
-    color: #c084fc;
+    color: #e9d5ff;
 }
 
 #react-output #output button {
-    background: linear-gradient(135deg, #9333ea, #c084fc);
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
     color: white;
     border: none;
     padding: 8px 16px;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 14px;
-    transition: all 0.25s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 #react-output #output button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(192, 132, 252, 0.5);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
 }
 
 #react-output #output input {
-    padding: 6px 10px;
-    border: 1px solid rgba(192, 132, 252, 0.25);
-    border-radius: 4px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
     margin: 4px;
-    font-size: 14px;
-    background: #0f0f0f;
-    color: #e5e5e5;
+    font-size: 0.9rem;
+    background: #131622;
+    color: #e2e8f0;
 }
 
 #react-output #output ul {

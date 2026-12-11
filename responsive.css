@@ -158,7 +158,7 @@ button, input, select, textarea, .btn, .neon-btn, .submit-button {
   textarea,
   input,
   select,
-  button,
+  button:not(.close-btn):not(.theme-toggle):not(#topBtn):not(.badge),
   .submit-button,
   .social-btn,
   .contact-btn,

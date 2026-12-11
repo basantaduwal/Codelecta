@@ -2,15 +2,24 @@ const savedTheme = localStorage.getItem("theme") || "dark";
 const root = document.documentElement;
 
 function applyTheme(theme) {
-  if (theme === "light") {
+  const isLight = theme === "light";
+  if (isLight) {
     root.setAttribute("data-theme", "light");
   } else {
     root.removeAttribute("data-theme");
   }
 
+  document.querySelectorAll("img.logo, img.logo-1").forEach((img) => {
+    const src = img.getAttribute("src") || "";
+    if (isLight && src.endsWith("Logo.png")) {
+      img.setAttribute("src", src.replace(/Logo\.png$/, "Logo-light.png"));
+    } else if (!isLight && src.endsWith("Logo-light.png")) {
+      img.setAttribute("src", src.replace(/Logo-light\.png$/, "Logo.png"));
+    }
+  });
+
   const themeToggle = document.getElementById("theme-toggle");
   if (themeToggle) {
-    const isLight = theme === "light";
     themeToggle.innerHTML = isLight
       ? '<i class="fas fa-moon"></i>'
       : '<i class="fas fa-sun"></i>';

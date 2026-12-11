@@ -40,14 +40,15 @@
     <div class="login-center">
       <div class="login-box">
         <h2>Welcome back</h2>
-        <form>
+        <form id="login-form">
           <label>Email *</label>
-          <input type="email" placeholder="name@email.com" required />
+          <input type="email" id="login-email" placeholder="name@email.com" required />
 
           <label>Password *</label>
-          <input type="password" placeholder="Enter your password" required />
+          <input type="password" id="login-password" placeholder="Enter your password" required />
 
-          <button type="submit"><a href="../homePage/home.html">Login</a></button>
+          <div id="login-status" style="display: none; margin-bottom: 1rem; padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; text-align: center;"></div>
+          <button type="submit">Login</button>
           <p class="forgot-password">
             <a href="Forgotpass.html">Forgot password</a>
           </p>
@@ -94,6 +95,38 @@
         </form>
       </div>
     </div>
-        <script src="../menu.js"></script>
+    <script src="../menu.js"></script>
+    <script>
+      (function () {
+        const status = document.getElementById("login-status");
+        function showStatus(msg, isError) {
+          status.textContent = msg;
+          status.style.display = "block";
+          status.style.background = isError ? "rgba(239, 68, 68, 0.15)" : "rgba(16, 185, 129, 0.15)";
+          status.style.border = isError ? "1px solid #ef4444" : "1px solid #10b981";
+          status.style.color = isError ? "#f87171" : "#34d399";
+        }
+
+        document.getElementById("login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.getElementById("login-email").value.trim();
+          const pass = document.getElementById("login-password").value;
+          if (!email || !pass) {
+            showStatus("Please enter your email and password.", true);
+            return;
+          }
+          showStatus("Login successful! Redirecting...", false);
+          setTimeout(() => {
+            window.location.href = "../homePage/home.html";
+          }, 800);
+        });
+
+        document.querySelectorAll(".social-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            showStatus("Social sign-in is unavailable in demo mode. Please sign in with your email and password.", true);
+          });
+        });
+      })();
+    </script>
   </body>
 </html>

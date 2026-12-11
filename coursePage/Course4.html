@@ -5,7 +5,7 @@
   <link rel="icon" type="image/png" href="../Logo1.png" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Introdution to Java</title>
+    <title>Introduction to Java</title>
     <link rel="stylesheet" href="Course4.css" />
     <link rel="stylesheet" href="../responsive.css" />
         <link rel="stylesheet" href="../footer.css"/>
@@ -189,17 +189,18 @@
             output.textContent = 'Running...';
             status.textContent = 'Executing...';
             
-            // Simple pattern matching for System.out.println
-            const printPattern = /System\.out\.println\s*\(\s*"([^"]*)"\s*\)/g;
+            // Simple pattern matching for System.out.println / print
+            const printPattern = /System\.out\.print(ln)?\s*\(\s*"([^"]*)"\s*\)/g;
             const matches = [...code.matchAll(printPattern)];
             
             setTimeout(() => {
                 if (matches.length > 0) {
                     let result = '';
                     matches.forEach(match => {
-                        result += match[1] + '\n';
+                        const text = match[2].replace(/\\n/g, '\n');
+                        result += text + (match[1] ? '\n' : '');
                     });
-                    output.textContent = result.trim();
+                    output.textContent = result.trimEnd();
                 } else {
                     output.textContent = '✓ Code compiled successfully (no output to display).';
                 }

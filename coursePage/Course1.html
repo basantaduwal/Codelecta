@@ -90,13 +90,14 @@
         // Run code and set white text in the preview iframe
         function runCode() {
           const code = document.getElementById("codeArea").value;
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
           const styledCode = `
                     <style>
                         body { 
-                            background-color: #1a1a1a; 
-                            color: white; 
-                            font-family: 'Segoe UI', sans-serif; 
-                            padding: 10px;
+                            background-color: ${isLight ? "#faf9fe" : "#0e111b"}; 
+                            color: ${isLight ? "#161224" : "#e2e8f0"}; 
+                            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; 
+                            padding: 12px;
                         }
                     </style>
                     ${code}
@@ -109,12 +110,30 @@
           document.getElementById("preview").srcdoc = "";
         }
 
-        function copyCode() {
+        async function copyCode() {
           const codeArea = document.getElementById("codeArea");
-          codeArea.select();
-          document.execCommand("copy");
-          alert("Code copied to clipboard!");
+          const copyBtn = document.querySelector(".toolbar button:last-child");
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(codeArea.value);
+            } else {
+              codeArea.select();
+              document.execCommand("copy");
+            }
+          } catch {
+            codeArea.select();
+            document.execCommand("copy");
+          }
+          if (copyBtn) {
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = "✓ Copied";
+            setTimeout(() => {
+              copyBtn.textContent = orig;
+            }, 1500);
+          }
         }
+
+        runCode();
       </script>
     </div>
         <!-- Footer -->

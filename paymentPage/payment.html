@@ -6,7 +6,7 @@
     <link rel="icon" type="image/png" href="../Logo1.png" />
     <title>Payment | Codelecta</title>
     <link rel="stylesheet" href="payment.css" />
-    <link rel="stylesheet" href="../navbar.css" />
+    <link rel="stylesheet" href="../navBar.css" />
     <link rel="stylesheet" href="../responsive.css" />
     <link rel="stylesheet" href="../footer.css" />
     <link
@@ -104,7 +104,7 @@
                 <div class="card-details-header">
                   <h3>Pay with Card</h3>
                   <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/1200px-Visa_Inc._logo.svg.png"
+                    src="visa.svg"
                     alt="Visa Logo"
                   />
                 </div>
@@ -137,8 +137,9 @@
                   your card according to our terms.
                 </p>
               </div>
+              <div id="payment-message" style="display: none; margin-bottom: 1rem; padding: 12px 14px; border-radius: 8px; font-size: 0.95rem;"></div>
               <button type="submit" class="submit-button">
-                <a href="../homePage/home1.html">Start Free Trial</a>
+                Start 7-Day Free Trial
               </button>
             </form>
           </section>
@@ -146,12 +147,13 @@
       </div>
       <aside class="summary-section">
         <h2>Subscription Summary</h2>
+        <p id="selected-plan" style="font-weight: 600;"></p>
         <p>
-          You're signing up for a <strong>* day free trial</strong>. You won't
+          You're signing up for a <strong>7-day free trial</strong>. You won't
           be charged until it ends.
         </p>
         <p class="cancel-info">
-          Cancel anytime before <strong>September 5, 2025</strong>.
+          Cancel anytime before <strong id="trial-end-date"></strong>.
         </p>
       </aside>
     </div>
@@ -254,5 +256,75 @@
       </div>
     </footer>
     <script src="../menu.js"></script>
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const plan = params.get("plan");
+        const planEl = document.getElementById("selected-plan");
+        if (plan === "pro") {
+          planEl.textContent = "Plan: Professional Coder ($35.99 / month after trial)";
+        } else {
+          planEl.textContent = "Plan: Intermediate Coder ($15.99 / month after trial)";
+        }
+
+        const trialEnd = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+        document.getElementById("trial-end-date").textContent = trialEnd.toLocaleDateString(
+          "en-US",
+          { year: "numeric", month: "long", day: "numeric" }
+        );
+
+        const cardInput = document.getElementById("card-number");
+        const expiryInput = document.getElementById("expiry-date");
+        const cvcInput = document.getElementById("cvc");
+        const msgBox = document.getElementById("payment-message");
+
+        cardInput.addEventListener("input", function () {
+          const digits = this.value.replace(/\D/g, "").slice(0, 16);
+          this.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+        });
+
+        expiryInput.addEventListener("input", function () {
+          const digits = this.value.replace(/\D/g, "").slice(0, 4);
+          this.value = digits.length > 2 ? digits.slice(0, 2) + " / " + digits.slice(2) : digits;
+        });
+
+        cvcInput.addEventListener("input", function () {
+          this.value = this.value.replace(/\D/g, "").slice(0, 4);
+        });
+
+        document.querySelector(".billing-info form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const cardDigits = cardInput.value.replace(/\D/g, "");
+          const expiryMatch = expiryInput.value.match(/^(\d{2})\s*\/\s*(\d{2})$/);
+          const cvcDigits = cvcInput.value.replace(/\D/g, "");
+
+          function showMsg(text, isError) {
+            msgBox.textContent = text;
+            msgBox.style.display = "block";
+            msgBox.style.background = isError ? "rgba(239, 68, 68, 0.15)" : "rgba(16, 185, 129, 0.15)";
+            msgBox.style.border = isError ? "1px solid #ef4444" : "1px solid #10b981";
+            msgBox.style.color = isError ? "#f87171" : "#34d399";
+          }
+
+          if (cardDigits.length < 13) {
+            showMsg("Please enter a valid card number (at least 13 digits).", true);
+            return;
+          }
+          if (!expiryMatch || Number(expiryMatch[1]) < 1 || Number(expiryMatch[1]) > 12) {
+            showMsg("Please enter a valid expiry date in MM / YY format.", true);
+            return;
+          }
+          if (cvcDigits.length < 3) {
+            showMsg("Please enter a valid 3 or 4 digit CVC.", true);
+            return;
+          }
+
+          showMsg("Your 7-day free trial is active! Redirecting to home...", false);
+          setTimeout(() => {
+            window.location.href = "../homePage/home.html";
+          }, 1200);
+        });
+      })();
+    </script>
   </body>
 </html>

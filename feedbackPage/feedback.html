@@ -94,6 +94,7 @@
         <div>
           <button class="form-button" type="submit">Submit Feedback</button>
         </div>
+        <div id="feedback-status" style="display: none; padding: 12px 15px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #34d399; font-size: 14px; text-align: center;"></div>
       </form>
     </div>
     </section>
@@ -185,7 +186,24 @@
       </div>
     </div>
   </footer>
-    <script src="../menu.js">
+    <script src="../menu.js"></script>
+    <script>
+      document.getElementById("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const status = document.getElementById("feedback-status");
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const category = document.getElementById("category").value;
+        const feedback = document.getElementById("feedback").value.trim();
+
+        if (!name || !email || !category || !feedback) {
+          return;
+        }
+
+        status.textContent = "Thank you, " + name + "! Your feedback has been submitted.";
+        status.style.display = "block";
+        this.reset();
+      });
     </script>
   </body>
 </html>

@@ -6,7 +6,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PHP Basics</title>
-    <link rel="stylesheet" href="course6.css" />
+    <link rel="stylesheet" href="Course6.css" />
     <link rel="stylesheet" href="../responsive.css" />
     <link rel="stylesheet" href="../footer.css"/>
     <link
@@ -48,9 +48,9 @@
             </div>
 
             <textarea id="php-code" spellcheck="false"
-                aria-label="PHP code editor"><?php
+                aria-label="PHP code editor">&lt;?php
 echo "Hello from PHP!";
-?></textarea>
+?&gt;</textarea>
 
             <div class="controls">
                 <button id="run-btn">Run ▶</button>
@@ -188,29 +188,18 @@ echo "Hello from PHP!";
             status.textContent = 'Running...';
             
             // Simple pattern matching for echo and print
-            const echoPattern = /(?:echo|print)\s+['"](.*?)['"];?/g;
+            const echoPattern = /(?:echo|print)\s+(["'])(.*?)\1\s*;?/g;
             const matches = [...code.matchAll(echoPattern)];
             
             setTimeout(() => {
                 if (matches.length > 0) {
                     let result = '';
                     matches.forEach(match => {
-                        result += match[1] + '\n';
+                        result += match[2].replace(/\\n/g, '\n') + '\n';
                     });
-                    output.textContent = result.trim();
+                    output.textContent = result.trimEnd();
                 } else {
-                    // Check for simple echo without quotes
-                    const simpleEchoPattern = /(?:echo|print)\s+"([^"]+)"/g;
-                    const simpleMatches = [...code.matchAll(simpleEchoPattern)];
-                    if (simpleMatches.length > 0) {
-                        let result = '';
-                        simpleMatches.forEach(match => {
-                            result += match[1] + '\n';
-                        });
-                        output.textContent = result.trim();
-                    } else {
-                        output.textContent = '✓ PHP script executed successfully (no output to display).';
-                    }
+                    output.textContent = '✓ PHP script executed successfully (no output to display).';
                 }
                 status.textContent = 'Ready';
             }, 500);

@@ -3,12 +3,12 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-sans, "Plus Jakarta Sans", "Segoe UI", sans-serif);
 }
 
 body {
-  background: #0f0f10;
-  color: #f0f0f5;
+  background: #0b0d14;
+  color: #e2e8f0;
   line-height: 1.6;
 }
 
@@ -16,16 +16,19 @@ body {
 .container {
   display: flex;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 3rem 5%;
+  gap: 28px;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
 }
 
 .checkout-section,
 .summary-section {
-  background: #1a1a1f;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  background: #131622;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
 }
 
 .checkout-section {
@@ -35,53 +38,58 @@ body {
 .summary-section {
   flex: 1;
   align-self: flex-start;
+  background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 60%), #131622;
 }
 
 /* Headings */
 header h1 {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-  color: #d3bfff;
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: #f8fafc;
 }
 
 header p {
-  color: #a0a0b5;
-  margin-bottom: 2rem;
+  color: #94a3b8;
+  margin-bottom: 28px;
+  font-size: 0.95rem;
 }
 
 h2, h3 {
-  margin-bottom: 1rem;
-  color: #d3bfff;
+  margin-bottom: 14px;
+  color: #f8fafc;
 }
 
 /* Form */
 .form-group {
-  margin-bottom: 1.2rem;
+  margin-bottom: 18px;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 0.4rem;
-  font-weight: 600;
-  color: #c5c5d6;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #cbd5e1;
 }
 
 .form-group input,
 .form-group select {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #444;
-  border-radius: 8px;
-  font-size: 1rem;
-  background: #121216;
-  color: #f0f0f5;
-  transition: border 0.2s ease, background 0.2s ease;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: #0e111b;
+  color: #f8fafc;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: #9b30ff;
-  background: #1f1f29;
+  border-color: #8b5cf6;
+  background: #101420;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
   outline: none;
 }
 
@@ -89,22 +97,23 @@ h2, h3 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 1.5rem 0 1rem;
+  margin: 24px 0 14px;
 }
 
 .card-details-header h3 {
-  color: #d3bfff;
+  color: #f8fafc;
+  margin-bottom: 0;
 }
 
 .card-details-header img {
-  height: 28px;
-  filter: brightness(0) invert(1); /* makes logos visible in dark mode */
+  height: 24px;
+  filter: brightness(0) invert(1);
 }
 
 .card-inputs {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 14px;
 }
 
 .full-width {
@@ -112,52 +121,50 @@ h2, h3 {
 }
 
 .half-width {
-  flex: calc(50% - 0.5rem);
+  flex: calc(50% - 7px);
 }
 
 .terms-text {
   font-size: 0.85rem;
-  color: #aaa;
-  margin: 1rem 0;
+  color: #94a3b8;
+  margin: 14px 0 20px;
 }
 
 /* Button */
 .submit-button {
   width: 100%;
-  padding: 1rem;
-  background: linear-gradient(135deg, #9b30ff, #6c1fbf);
+  padding: 14px;
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
   color: #fff;
   border: none;
-  border-radius: 8px;
-  font-size: 1.1rem;
+  border-radius: 10px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.3s ease;
-}
-
-.submit-button a {
-  color: #fff;
-  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .submit-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(155, 48, 255, 0.4);
+  background: linear-gradient(135deg, #6d28d9, #7e22ce);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.35);
 }
 
 /* Summary Section */
 .summary-section h2 {
-  font-size: 1.4rem;
-  margin-bottom: 1rem;
-  color: #d3bfff;
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+  color: #f8fafc;
 }
 
 .summary-section p {
-  margin-bottom: 1rem;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+  font-size: 0.95rem;
 }
 
 .cancel-info {
-  color: #b91c1c;
+  color: #fca5a5;
   font-weight: 600;
 }
 
@@ -165,7 +172,7 @@ h2, h3 {
 @media (max-width: 900px) {
   .container {
     flex-direction: column;
-    padding: 2rem;
+    padding: 28px 16px;
   }
 
   .checkout-section,

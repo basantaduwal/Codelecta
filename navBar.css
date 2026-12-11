@@ -3,24 +3,24 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 50px;
-  background: rgba(20, 0, 40, 0.95);
+  padding: 14px 48px;
+  background: rgba(11, 13, 20, 0.88);
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 2px solid #9b30ff;
-  backdrop-filter: blur(5px);
-  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+  backdrop-filter: blur(12px);
+  transition: background 0.25s ease, backdrop-filter 0.25s ease;
 }
 
 nav #logo-container img {
-  height: 50px;
+  height: 46px;
   cursor: pointer;
-  transition: transform 0.3s;
+  transition: transform 0.2s ease;
 }
 
 nav #logo-container img:hover {
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
 
 nav ul {
@@ -33,15 +33,17 @@ nav ul {
 }
 
 nav ul li {
-  margin-left: 30px;
+  margin-left: 26px;
 }
 
 nav ul li a {
   text-decoration: none;
-  color: #fff;
+  color: #cbd5e1;
   font-weight: 500;
+  font-size: 0.95rem;
   position: relative;
-  transition: 0.3s;
+  transition: color 0.2s ease;
+  white-space: nowrap;
 }
 
 nav ul li a::after {
@@ -50,9 +52,10 @@ nav ul li a::after {
   width: 0%;
   height: 2px;
   left: 0;
-  bottom: -3px;
-  background: #9b30ff;
-  transition: 0.3s;
+  bottom: -4px;
+  background: #a855f7;
+  border-radius: 2px;
+  transition: width 0.25s ease;
 }
 
 nav ul li a:hover::after,
@@ -60,22 +63,23 @@ nav ul li a.active::after {
   width: 100%;
 }
 
-nav ul li a:hover {
-  color: #9b30ff;
+nav ul li a:hover,
+nav ul li a.active {
+  color: #f8fafc;
 }
 
 .divider {
   width: 1px;
-  height: 20px;
-  background: #555;
-  margin: 5px 0;
-  margin-left: 25px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 4px 0;
+  margin-left: 24px;
 }
 
 .menu-toggle {
   display: none;
-  font-size: 24px;
-  color: #fff;
+  font-size: 22px;
+  color: #f1f5f9;
   cursor: pointer;
 }
 
@@ -87,8 +91,9 @@ nav ul li a:hover {
     left: -100%;
     width: 100%;
     flex-direction: column;
-    background: rgba(20, 0, 40, 0.95);
-    transition: left 0.3s ease-in-out; /* Smooth slide effect */
+    background: rgba(11, 13, 20, 0.98);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+    transition: left 0.3s ease-in-out;
     padding: 1rem 0;
     z-index: 999;
   }
@@ -101,18 +106,22 @@ nav ul li a:hover {
     flex-direction: column;
     width: 100%;
     text-align: center;
-    gap: 1rem; /* Better spacing between links */
+    gap: 1rem;
+  }
+
+  .nav-links li {
+    margin-left: 0;
   }
 
   .nav-links li a {
     display: block;
     padding: 0.8rem 0;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     transition: background 0.2s ease;
   }
 
   .nav-links li a:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(168, 85, 247, 0.12);
   }
 
   .divider {
@@ -128,5 +137,5 @@ nav ul li a:hover {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px; /* adjust this to your navbar height */
+  scroll-padding-top: 100px;
 }

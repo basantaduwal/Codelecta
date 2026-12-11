@@ -39,62 +39,101 @@
     <div class="signup-center">
         <div class="signup-box">
             <h2>Create an Account</h2>
-            <form>
+            <form id="signup-form">
                 <label>First Name *</label>
-                <input type="text" placeholder="Enter your first name" required>
+                <input type="text" id="first-name" placeholder="Enter your first name" required>
                 <label>Last Name *</label>
-                <input type="text" placeholder="Enter your last name" required>
+                <input type="text" id="last-name" placeholder="Enter your last name" required>
                 <label>Email *</label>
-                <input type="email" placeholder="name@example.com" required>
+                <input type="email" id="signup-email" placeholder="name@example.com" required>
                 <label>Password *</label>
                 <p class="pass-ent">Between 8 and 72 characters</p>
-                <input type="password" id="password" placeholder="Create a password" required>
+                <input type="password" id="password" minlength="8" maxlength="72" placeholder="Create a password" required>
                 <label>Confirm Password *</label>
-                <input type="password" id="confirm-password" placeholder="Confirm your password" required>
-                <span id="password-error" style="color:red; display:none; font-size: 10px;">Passwords must be the same</span>
-                <script>
-                    const password = document.getElementById('password');
-                    const confirmPassword = document.getElementById('confirm-password');
-                    const error = document.getElementById('password-error');
-                    function checkPasswords() {
-                        if (password.value !== confirmPassword.value) {
-                            error.style.display = 'inline';
-                        } else {
-                            error.style.display = 'none';
-                        }
-                    }
-                    password.addEventListener('input', checkPasswords);
-                    confirmPassword.addEventListener('input', checkPasswords);
-                </script>
-                <button type="submit"><a href="../homePage/home.html">Sign Up</a></button>
+                <input type="password" id="confirm-password" minlength="8" maxlength="72" placeholder="Confirm your password" required>
+                <span id="password-error" style="color: #f87171; display:none; font-size: 12px; margin-bottom: 10px;">Passwords must match</span>
+                <div id="signup-status" style="display: none; margin-bottom: 1rem; padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; text-align: center;"></div>
+                <button type="submit">Sign Up</button>
                 <div class="seperator">
-        <span class="seperator-line"></span>
-        <span class="seperator-text">OR</span>
-        <span class="seperator-line"></span>
+                  <span class="seperator-line"></span>
+                  <span class="seperator-text">OR</span>
+                  <span class="seperator-line"></span>
+                </div>
+                <button type="button" class="social-btn google-btn">
+                  <div class="google-img"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                      alt="Google logo"
+                      style="height: 20px; vertical-align: middle;">
+                  </div>
+                  <div class="google">Continue with Google</div>
+                </button>
+                <button type="button" class="social-btn facebook-btn">
+                  <div class="facebook-img"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png"
+                      alt="Facebook logo"
+                      style="height: 20px; vertical-align: middle;"></div>
+                  <div class="Facebook">Continue with Facebook</div>
+                </button>
+                <button type="button" class="social-btn apple-btn">
+                  <div class="apple-img"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg"
+                      alt="Apple logo"
+                      style="height: 20px; vertical-align: middle;"></div>
+                  <div class="Apple">Continue with Apple</div>
+                </button>
+                <p class="register-link">Already have an account? <a href="loginpage.html">Login</a></p>
+            </form>
         </div>
-        <button type="button" class="social-btn google-btn" disabled>
-  <div class="google-img"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-      alt="Google logo"
-      style="height: 20px; vertical-align: middle;">
-      </div>
-  <div class="google">Continue with Google</div>
-</button>
-
-      <button type="button" class="social-btn facebook-btn">
-  <div class="facebook-img"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png"
-      alt="Facebook logo"
-      style="height: 20px; vertical-align: middle;"></div>
-      <div class="Facebook">Continue with Facebook</div>
-</button>
-  <button type="button" class="social-btn apple-btn">
-  <div class="apple-img"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg"
-      alt="Apple logo"
-      style="height: 20px; vertical-align: middle;"></div>
-  <div class="Apple">Continue with Apple</div>
-  </button>
-      <p class="register-link">Already have an account? <a href="loginpage.html">Login</a></p>
-                </form>
     </div>
-            <script src="../menu.js"></script>
+    <script src="../menu.js"></script>
+    <script>
+      (function () {
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirm-password');
+        const error = document.getElementById('password-error');
+        const status = document.getElementById('signup-status');
+
+        function checkPasswords() {
+          if (confirmPassword.value && password.value !== confirmPassword.value) {
+            error.style.display = 'block';
+            return false;
+          }
+          error.style.display = 'none';
+          return true;
+        }
+
+        function showStatus(msg, isError) {
+          status.textContent = msg;
+          status.style.display = 'block';
+          status.style.background = isError ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)';
+          status.style.border = isError ? '1px solid #ef4444' : '1px solid #10b981';
+          status.style.color = isError ? '#f87171' : '#34d399';
+        }
+
+        password.addEventListener('input', checkPasswords);
+        confirmPassword.addEventListener('input', checkPasswords);
+
+        document.getElementById('signup-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.style.display = 'none';
+          if (password.value.length < 8 || password.value.length > 72) {
+            showStatus('Password must be between 8 and 72 characters.', true);
+            return;
+          }
+          if (password.value !== confirmPassword.value) {
+            error.style.display = 'block';
+            showStatus('Passwords do not match.', true);
+            return;
+          }
+          showStatus('Account created! Redirecting...', false);
+          setTimeout(() => {
+            window.location.href = '../homePage/home.html';
+          }, 800);
+        });
+
+        document.querySelectorAll('.social-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            showStatus('Social sign-up is unavailable in demo mode. Please register using the form above.', true);
+          });
+        });
+      })();
+    </script>
 </body>
 </html>

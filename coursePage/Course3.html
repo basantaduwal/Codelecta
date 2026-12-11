@@ -50,16 +50,17 @@
 
             <textarea id="react-code" spellcheck="false" aria-label="React JSX code editor">function Welcome() {
   const name = "React Developer";
-  
+  const [clicks, setClicks] = React.useState(0);
+
   return React.createElement('div', {
-    style: {padding: '20px', backgroundColor: 'rgba(17,17,17,0.95)', borderRadius: '8px'}
+    style: {padding: '20px', borderRadius: '10px'}
   }, [
     React.createElement('h2', {key: 'title'}, 'Hello, ' + name + '! 👋'),
     React.createElement('p', {key: 'desc'}, 'Welcome to React programming!'),
     React.createElement('button', {
       key: 'btn',
-      onClick: function() { alert('Button clicked!'); }
-    }, 'Click me!')
+      onClick: function() { setClicks(clicks + 1); }
+    }, clicks === 0 ? 'Click me!' : 'Clicked ' + clicks + ' time(s)!')
   ]);
 }
 
@@ -240,7 +241,7 @@ ReactDOM.render(React.createElement(Welcome), document.getElementById('output'))
                 eval(code);
                 
             } catch (err) {
-                output.innerHTML = '<div style="color: #ef4444; padding: 10px; font-family: monospace; white-space: pre-wrap;">Error:\\n' + err.message + '</div>';
+                output.innerHTML = '<div style="color: #ef4444; padding: 10px; font-family: monospace; white-space: pre-wrap;">Error:\n' + err.message + '</div>';
             }
         }
 

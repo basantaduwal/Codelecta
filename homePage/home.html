@@ -129,7 +129,7 @@
           >
             <div class="course-card">
               <img
-                src="https://www.patterns.dev/img/reactjs/react-logo@3x.svg"
+                src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
                 alt="Course 3"
               />
               <span class="trial-badge">Free Trial</span>
@@ -324,32 +324,31 @@
 
       // default: show everything
       applyFilter("all");
+
+      document.getElementById("closeBtn").onclick = function () {
+        document.getElementById("notificationBar").style.display = "none";
+      };
+
+      // Show button after scrolling 300px
+      window.onscroll = function () {
+        let topBtn = document.getElementById("topBtn");
+        if (
+          document.body.scrollTop > 300 ||
+          document.documentElement.scrollTop > 300
+        ) {
+          topBtn.style.display = "block";
+        } else {
+          topBtn.style.display = "none";
+        }
+      };
+
+      // Smooth scroll to top
+      function scrollToTop() {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
     </script>
   </body>
-  <script>
-    document.getElementById("closeBtn").onclick = function () {
-      document.getElementById("notificationBar").style.display = "none";
-    };
-
-    // Show button after scrolling 300px
-    window.onscroll = function () {
-      let topBtn = document.getElementById("topBtn");
-      if (
-        document.body.scrollTop > 300 ||
-        document.documentElement.scrollTop > 300
-      ) {
-        topBtn.style.display = "block";
-      } else {
-        topBtn.style.display = "none";
-      }
-    };
-
-    // Smooth scroll to top
-    function scrollToTop() {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    }
-  </script>
 </html>
