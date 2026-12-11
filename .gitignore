@@ -1,0 +1,11 @@
+# AI Studio Node preview wrapper & dependencies
+node_modules/
+package.json
+package-lock.json
+bun.lock
+server.js
+vercel.json
+
+# AI Studio metadata & chat attachments
+.aistudio/
+public/
