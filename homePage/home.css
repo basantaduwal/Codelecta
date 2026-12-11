@@ -258,7 +258,7 @@ nav ul li a.active {
 /* Hero Section */
 .container-1 {
   background-image:
-    linear-gradient(180deg, rgba(11, 13, 20, 0.7) 0%, rgba(11, 13, 20, 0.92) 100%),
+    linear-gradient(180deg, rgba(11, 13, 20, 0.65) 0%, rgba(11, 13, 20, 0.84) 72%, #0b0d14 100%),
     url("Bg.png");
   background-repeat: no-repeat;
   background-position: center;
@@ -266,7 +266,7 @@ nav ul li a.active {
   color: #f8fafc;
   padding: 96px 24px;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: none;
 }
 
 .container-1 h2 {
